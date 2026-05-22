@@ -1,6 +1,6 @@
 package com.project.PowerRangerPrj.security;
 
-import com.project.Spring_boot_security_jwt_study1.repository.UserRepository;
+import com.project.PowerRangerPrj.repository.CandidateRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
@@ -21,18 +21,18 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableWebSecurity
 public class SecurityConfig {
 
-    private final UserRepository userRepository;
+    private final CandidateRepository candidateRepository;
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
-    public SecurityConfig(UserRepository userRepository, JwtAuthenticationFilter jwtAuthenticationFilter) {
-        this.userRepository = userRepository;
+    public SecurityConfig(CandidateRepository candidateRepository, JwtAuthenticationFilter jwtAuthenticationFilter) {
+        this.candidateRepository = candidateRepository;
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
     }
 
     @Bean
     UserDetailsService userDetailsService(){
-        return username ->  userRepository.findByEmail(username)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        return username -> (org.springframework.security.core.userdetails.UserDetails) candidateRepository.findByEmail(username)
+                .orElseThrow(() -> new UsernameNotFoundException("Candidate not found"));
     }
 
     @Bean

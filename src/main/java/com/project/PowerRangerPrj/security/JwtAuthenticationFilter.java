@@ -1,6 +1,6 @@
 package com.project.PowerRangerPrj.security;
 
-import com.project.Spring_boot_security_jwt_study1.service.JwtService;
+import com.project.PowerRangerPrj.service.JwtService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
