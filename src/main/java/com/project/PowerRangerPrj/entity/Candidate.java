@@ -1,7 +1,10 @@
 package com.project.PowerRangerPrj.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "candidates")
@@ -28,7 +31,16 @@ public class Candidate {
     @Column(columnDefinition = "TEXT")
     private String skills;
 
+    @CreationTimestamp
+    @Column(name="create_at")
     private LocalDateTime createdAt;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "user_authorities", joinColumns = @JoinColumn(name = "user_id"))
+    private List<Authority> authorities;
+
+    @Column(nullable = false)
+    private String password;
 
     public enum CandidateType {
         STUDENT, EXPERIENCED_OFFICE_WORKER
@@ -39,8 +51,9 @@ public class Candidate {
     }
 
     // 2. Constructor đầy đủ tham số
-    public Candidate(Long id, String fullName, String email, String phone, CandidateType type, String educationLevel, String major, String skills, LocalDateTime createdAt) {
-        this.id = id;
+
+
+    public Candidate(String fullName, String email, String phone, CandidateType type, String educationLevel, String major, String skills, LocalDateTime createdAt, List<Authority> authorities, String password) {
         this.fullName = fullName;
         this.email = email;
         this.phone = phone;
@@ -49,6 +62,8 @@ public class Candidate {
         this.major = major;
         this.skills = skills;
         this.createdAt = createdAt;
+        this.authorities = authorities;
+        this.password = password;
     }
 
     // Tự động gán thời gian tạo
@@ -128,5 +143,21 @@ public class Candidate {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public List<Authority> getAuthorities() {
+        return authorities;
+    }
+
+    public void setAuthorities(List<Authority> authorities) {
+        this.authorities = authorities;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 }
